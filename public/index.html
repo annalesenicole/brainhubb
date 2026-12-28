@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="icon" type="image/png" href="favicon-32.png?v=2">
 <title>brain hub</title>
-<meta name="claude:search" content="A personal daily brain hub app with a quick brainstorm wall for thoughts, a to do list grouped by due date, and yearly goals organized into categories. Cobalt blue and white with glowing x-ray and MRI scan imagery, changeable photo banners and a cycling home screen.">
+<meta name="claude:search" content="A personal daily brain hub app with a quick brainstorm wall for thoughts, a to do list grouped by due date, yearly goals organized into categories, and a notes page with folders. Cobalt blue and white with glowing x-ray and MRI scan imagery, changeable photo banners and a cycling home screen.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -54,7 +54,7 @@ a{color:inherit}
 #home.light .corner{color:var(--navy);text-shadow:0 0 10px rgba(255,255,255,.8)}
 .c-tl{top:max(18px,env(safe-area-inset-top));left:18px}.c-tr{top:max(18px,env(safe-area-inset-top));right:18px;text-align:right}
 .c-bl{bottom:max(18px,env(safe-area-inset-bottom));left:18px}.c-br{bottom:max(18px,env(safe-area-inset-bottom));right:18px;text-align:right}
-.hpills{position:absolute;left:50%;transform:translateX(-50%);bottom:max(58px,calc(env(safe-area-inset-bottom) + 44px));display:flex;gap:10px;justify-content:center;width:max-content;max-width:94vw}
+.hpills{position:absolute;left:50%;transform:translateX(-50%);bottom:max(58px,calc(env(safe-area-inset-bottom) + 44px));display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:max-content;max-width:94vw}
 .hpills button{background:rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:12px 20px;font-weight:600;font-size:15px;white-space:nowrap;transition:background .3s,color .3s}
 .hpills button b{opacity:.65;font-weight:500;margin-right:8px;font-size:11px;font-family:'IBM Plex Mono'}
 .hpills button:hover{background:var(--cob);border-color:var(--cob)}
@@ -213,6 +213,29 @@ body.dark .cap textarea::placeholder{color:#24357a}
 .gcb .why{font-size:13px;color:var(--mute);padding:8px 0 2px;line-height:1.4;text-transform:none}
 .carry{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
 
+/* notes */
+.nwrap{display:grid;grid-template-columns:320px minmax(0,1fr);gap:14px;align-items:start}
+.nlist{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:6px;box-shadow:var(--shadow);position:sticky;top:70px;max-height:calc(100vh - 90px);overflow:auto}
+.nrow{padding:12px 14px;border-radius:18px;cursor:pointer}
+.nrow+.nrow{margin-top:2px}
+.nrow:hover{background:var(--chip)}
+.nrow.on{background:var(--cob);color:#fff;box-shadow:0 0 22px rgba(18,54,224,.35)}
+.nrow .nrh{display:flex;gap:6px;align-items:baseline}
+.nrow b{flex:1;min-width:0;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:none}
+.nrow p{font-size:13px;color:var(--mute);line-height:1.4;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-transform:none;min-height:1.4em}
+.nrow.on p{color:rgba(255,255,255,.78)}
+.nm{font:500 10.5px 'IBM Plex Mono';letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-top:6px}
+.nrow.on .nm{color:rgba(255,255,255,.7)}
+.ned{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:16px 22px 26px;box-shadow:var(--shadow);min-height:62vh}
+.ntop{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ntop .nm{margin:0}
+.nback{display:none}
+.ned .nt{width:100%;border:0;background:none;outline:none;font-family:'Inter Tight';font-weight:900;font-size:clamp(30px,4vw,46px);letter-spacing:-.05em;line-height:1;margin:16px 0 10px;text-transform:none;color:var(--ink)}
+.ned .nt::placeholder,.ned .nb::placeholder{color:var(--ice)}
+body.dark .ned .nt::placeholder,body.dark .ned .nb::placeholder{color:#24357a}
+.ned .nb{width:100%;border:0;outline:none;background:none;resize:none;font-size:16.5px;line-height:1.62;min-height:46vh;text-transform:none;color:var(--ink);overflow:hidden;display:block}
+@media(max-width:820px){.nwrap{grid-template-columns:1fr}.nlist{position:static;max-height:none}.nwrap.open .nlist,.nwrap:not(.open) .ned{display:none}.nback{display:inline-flex}.ned{padding:14px 16px 22px}}
+
 /* modal */
 #modal{position:fixed;inset:0;z-index:40;display:none;background:rgba(3,7,34,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:auto;padding:max(24px,env(safe-area-inset-top)) 12px 40px}
 #modal.on{display:block}
@@ -245,7 +268,7 @@ select.in{appearance:none;-webkit-appearance:none}
 #toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--cob);color:#fff;padding:11px 18px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;transition:.3s;z-index:70;pointer-events:none;box-shadow:0 0 28px rgba(18,54,224,.55)}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:600px){.two{grid-template-columns:1fr}.banner{min-height:236px}.ptitle{font-size:12px}.ib{padding:6px 10px;font-size:12px}.logo{font-size:20px}.gsum{grid-template-columns:repeat(2,1fr)}.gsum b{font-size:30px}.wall{columns:2 150px;column-gap:10px}.th{margin-bottom:10px;padding:12px 13px 10px;border-radius:18px}.th .tt{font-size:14.5px}.th.big .tt{font-size:19px}.th .acts{margin-left:0;width:100%;gap:3px}.th .acts button{padding:4px 7px;font-size:11px}.th .ar{display:none}.tadd .row{flex-wrap:wrap}.tadd #tadd{flex-basis:100%}.tadd input[type=date]{flex:1;max-width:none}}
-@media(max-width:600px){.hpills{gap:6px;bottom:max(84px,calc(env(safe-area-inset-bottom) + 70px))}.hpills button{padding:10px 13px;font-size:13px}.hpills button b{margin-right:5px}}
+@media(max-width:600px){.hpills{gap:6px;bottom:max(84px,calc(env(safe-area-inset-bottom) + 70px))}.hpills button{padding:9px 11px;font-size:13px}.hpills button b{margin-right:5px}}
 </style>
 </head>
 <body>
@@ -256,7 +279,7 @@ select.in{appearance:none;-webkit-appearance:none}
 <div id="toast"></div>
 <div class="grain"></div>
 <script>
-const BUILD='dec 7 · 14:11';
+const BUILD='dec 28 · 15:51';
 const KEY='brainhub_state_v1',TK='brainhub_token',THK='brainhub_theme';
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const $=s=>document.querySelector(s);
@@ -265,8 +288,8 @@ const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slic
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let MODE='local',TOKEN=null,USER='',HEALTH=null,S=null,VIEW='home',MENU=false,BED=null,DIRTY=false,saveT=null,ED=null,STARTED=false,AUTHMODE='in',lastPull=0;
 let THEME=LS.get(THK)||'light';
-const F={brain:{topic:'all',q:'',n:80},todo:{cat:'all',done:false}};
-let TOPED=false,TCATED=false,TCAT='',TOPIC='';
+const F={brain:{topic:'all',q:'',n:80},todo:{cat:'all',done:false},notes:{folder:'all',q:''}};
+let TOPED=false,TCATED=false,TCAT='',TOPIC='',NFED=false,NOPEN=null;
 const NOWY=new Date().getFullYear();
 let GY=new Date().getMonth()===11?NOWY+1:NOWY;
 
@@ -288,6 +311,7 @@ const PAGES=[
  {id:'brain',n:'01',t:'brainstorm',s:'neurons'},
  {id:'todo',n:'02',t:'to do',s:'mri grid'},
  {id:'goals',n:'03',t:'goals',s:'vitruvian'},
+ {id:'notes',n:'04',t:'notes',s:'cassette'},
 ];
 const P=id=>PAGES.find(p=>p.id===id);
 const BSTY={
@@ -315,11 +339,12 @@ const bgOf=st=>st.img?`url('${st.img}') ${st.pos||'center'}/cover no-repeat`:st.
 const GLOOK=['cobalt','neurons','lungs','headphones','dna','signal_','spine','sagittal','jammin','scan lines','cassette','lumbar','neck','ice','white glow','signal','mri grid','vitruvian'];
 const SEED_TOPICS=['ideas','creative','career','life','random'];
 const SEED_TCATS=['work','creative','personal','errands','other'];
+const SEED_NF=['general','creative','career','personal'];
 const GST=[['todo','not started'],['moving','in motion'],['done','done']];
 
-function seed(){return{v:1,updated:0,thoughts:[],topics:[...SEED_TOPICS],todos:[],tcats:[...SEED_TCATS],goals:{},banners:{}}}
+function seed(){return{v:1,updated:0,thoughts:[],topics:[...SEED_TOPICS],todos:[],tcats:[...SEED_TCATS],goals:{},banners:{},notes:[],nfolders:[...SEED_NF]}}
 function norm(d){const s=seed();if(!d||typeof d!=='object')return s;const A=k=>Array.isArray(d[k])?d[k]:s[k],O=k=>d[k]&&typeof d[k]==='object'&&!Array.isArray(d[k])?d[k]:s[k];
- const out={...s,...d,thoughts:A('thoughts'),todos:A('todos'),topics:Array.isArray(d.topics)&&d.topics.length?d.topics:s.topics,tcats:Array.isArray(d.tcats)&&d.tcats.length?d.tcats:s.tcats,goals:O('goals'),banners:O('banners')};
+ const out={...s,...d,thoughts:A('thoughts'),todos:A('todos'),topics:Array.isArray(d.topics)&&d.topics.length?d.topics:s.topics,tcats:Array.isArray(d.tcats)&&d.tcats.length?d.tcats:s.tcats,goals:O('goals'),banners:O('banners'),notes:A('notes'),nfolders:Array.isArray(d.nfolders)&&d.nfolders.length?d.nfolders:s.nfolders};
  Object.keys(out.banners).forEach(k=>{const b=out.banners[k];if(b&&b.s&&!BSTY[b.s])delete b.s});
  Object.keys(out.goals).forEach(y=>{if(!Array.isArray(out.goals[y]))out.goals[y]=[];out.goals[y]=out.goals[y].map(c=>({...c,photos:Array.isArray(c.photos)?c.photos:[],goals:(Array.isArray(c.goals)?c.goals:[]).map(g=>({...g,steps:Array.isArray(g.steps)?g.steps:[],status:['todo','moving','done'].includes(g.status)?g.status:'todo'}))}))});
  return out}
@@ -358,7 +383,7 @@ function buildHome(){
 }
 function homeInfo(){const h=$id('hnext');const tt=S.thoughts.filter(t=>dkey(new Date(t.created))===today()).length,dt=openT().filter(t=>t.due&&daysTo(t.due)<=0).length,[gd,ga]=gcount(GY);
  if(h)h.textContent=[tt?`${pl(tt,'thought')} today`:'',dt?`${dt} to do today`:'',ga?`${GY} goals ${gd}/${ga}`:''].filter(Boolean).join('  ·  ');
- const c=$id('hcount');if(c)c.innerHTML=`${pl(S.thoughts.length,'thought')}<br>${pl(openT().length,'task')}<br>${pl(ga,'goal')}`}
+ const c=$id('hcount');if(c)c.innerHTML=`${pl(S.thoughts.length,'thought')}<br>${pl(openT().length,'task')}<br>${pl(ga,'goal')}<br>${pl(S.notes.length,'note')}`}
 
 /* ---------- render ---------- */
 function render(){
@@ -367,8 +392,10 @@ function render(){
  $('#home').classList.remove('on');
  const a=document.activeElement,fid=a&&a.id,ss=a&&a.selectionStart,se=a&&a.selectionEnd;
  const p=P(VIEW);$('#app').innerHTML=header(p)+`<main class="wrap">${PG[p.id]()}</main>`;
+ document.querySelectorAll('textarea.nb').forEach(autoH);
  if(fid){const n=$id(fid);if(n&&n!==document.activeElement){n.focus({preventScroll:true});try{if(ss!=null)n.setSelectionRange(ss,se)}catch(e){}}}
 }
+const autoH=t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'};
 function header(p){return`<header class="top"><div class="ptitle"><b>${p.n}</b>${esc(p.t)}</div><div class="logo" data-act="home">brain hub</div><div class="hr"><button class="ib" data-act="theme">${THEME==='dark'?'light':'dark'}</button><button class="ib" data-act="menu">pages</button></div>${MENU?menuHtml():''}</header>`}
 function menuHtml(){return`<div class="menu">${PAGES.map(p=>`<button class="${VIEW===p.id?'on':''}" data-act="go" data-p="${p.id}"><b>${p.n}</b>${p.t}</button>`).join('')}<div class="sep"></div><button data-act="home">home</button><button data-act="theme">${THEME==='dark'?'light mode':'dark mode'}</button><button data-act="backup">download backup</button><label>restore backup<input type="file" accept=".json,application/json" hidden data-ch="restore"></label>${MODE==='cloud'?'<button data-act="signout">sign out</button>':''}<div class="ver">version ${BUILD}<br>${MODE==='cloud'?esc(USER):'on this device'}</div></div>`}
 
@@ -386,8 +413,8 @@ function bpanel(k,b,key){const q=bph(b);return`<div class="bpanel"><div class="s
  ${b.photo?`<div class="adjrow"><label>zoom <input type="range" min="1" max="3" step="0.01" value="${q.z}" data-adj="z" data-p="${k}" id="adj-z-${k}"></label><label>brightness <input type="range" min="0.4" max="1.6" step="0.01" value="${q.br}" data-adj="br" data-p="${k}"></label><button class="btn ghost sm" data-act="breset" data-p="${k}">reset</button></div>`:''}
  <div class="row wr"><input class="search" style="max-width:280px" id="bl-${k}" placeholder="image link"><button class="btn ghost" data-act="blink" data-p="${k}">use link</button>${b.photo?`<button class="btn danger" data-act="bphotox" data-p="${k}">remove photo</button>`:''}</div></div>`}
 const empty=(t='nothing here yet')=>`<div class="empty">${t}</div>`;
-function catPanel(key){return`<div class="panel" style="margin-bottom:6px"><div class="sub">${key==='topics'?'topics':'categories'}</div>${S[key].map((c,i)=>`<div class="catrow"><input class="in" id="cat-${key}-${i}" value="${esc(c)}" data-cat="${i}" data-ck="${key}"><div class="mv"><button data-act="catmv" data-ck="${key}" data-i="${i}" data-v="-1">↑</button><button data-act="catmv" data-ck="${key}" data-i="${i}" data-v="1">↓</button></div><button class="x" data-act="catx" data-ck="${key}" data-i="${i}">×</button></div>`).join('')}<input class="addi" id="catadd-${key}" placeholder="+ add (enter)" data-key="catadd" data-ck="${key}"></div>`}
-const CATK={topics:{items:()=>S.thoughts,fk:'topic',f:()=>F.brain,fp:'topic',w:'thought'},tcats:{items:()=>S.todos,fk:'cat',f:()=>F.todo,fp:'cat',w:'task'}};
+function catPanel(key){return`<div class="panel" style="margin-bottom:6px"><div class="sub">${key==='topics'?'topics':key==='nfolders'?'folders':'categories'}</div>${S[key].map((c,i)=>`<div class="catrow"><input class="in" id="cat-${key}-${i}" value="${esc(c)}" data-cat="${i}" data-ck="${key}"><div class="mv"><button data-act="catmv" data-ck="${key}" data-i="${i}" data-v="-1">↑</button><button data-act="catmv" data-ck="${key}" data-i="${i}" data-v="1">↓</button></div><button class="x" data-act="catx" data-ck="${key}" data-i="${i}">×</button></div>`).join('')}<input class="addi" id="catadd-${key}" placeholder="+ add (enter)" data-key="catadd" data-ck="${key}"></div>`}
+const CATK={topics:{items:()=>S.thoughts,fk:'topic',f:()=>F.brain,fp:'topic',w:'thought'},tcats:{items:()=>S.todos,fk:'cat',f:()=>F.todo,fp:'cat',w:'task'},nfolders:{items:()=>S.notes,fk:'folder',f:()=>F.notes,fp:'folder',w:'note'}};
 
 const PG={};
 /* 01 brainstorm */
@@ -463,6 +490,30 @@ function gcard(c,i,n){const {ph,st,lt}=clook(c),dn=c.goals.filter(g=>g.status===
 function grow(g){const sd=g.steps.filter(s=>s.done).length;
  return`<div class="trow ${g.status==='done'?'done':''}"><button class="ck ${g.status==='done'?'on':''}" data-act="gck" data-id="${g.id}">✓</button><div class="tx" data-act="gopen" data-id="${g.id}"><b>${esc(g.t||'goal')}</b><span>${g.status==='moving'?'<em class="mv">in motion</em>':''}${g.by?`<em>by ${esc(g.by)}</em>`:''}${g.steps.length?`<em>${sd}/${g.steps.length} steps</em>`:''}${g.notes?'<em>· note</em>':''}</span></div></div>`}
 
+/* 04 notes */
+const when=ts=>!ts?'':dkey(new Date(ts))===today()?tclock(ts):nice(dkey(new Date(ts)));
+const snip=n=>(n.body||'').replace(/\s+/g,' ').trim().slice(0,140);
+const NT=id=>S.notes.find(n=>n.id===id);
+function cleanEmpty(keep){S.notes=S.notes.filter(n=>n.id===keep||(n.title||'').trim()||(n.body||'').trim())}
+PG.notes=()=>{
+ const f=F.notes;if(f.folder!=='all'&&!S.nfolders.includes(f.folder))f.folder='all';
+ const pn=S.notes.filter(n=>n.pin).length,last=S.notes.reduce((m,n)=>Math.max(m,n.updated||0),0);
+ const tags=[pl(S.notes.length,'note'),pn?`${pn} pinned`:'',last?`edited ${when(last)}`:''];
+ let h=pbanner('notes',tags)+`<div class="bar"><button class="btn p" data-act="nnew">+ new note</button><button class="pill ${f.folder==='all'?'on':''}" data-act="nfolder" data-v="all">all</button>${S.nfolders.map(c=>{const n=S.notes.filter(x=>x.folder===c).length;return`<button class="pill ${f.folder===c?'on':''}" data-act="nfolder" data-v="${esc(c)}">${esc(c)}${n?` <i>${n}</i>`:''}</button>`}).join('')}<button class="pill" data-act="nfed">${NFED?'done':'edit'}</button><input class="search" id="q-notes" placeholder="search notes" value="${esc(f.q)}" data-in="nq"></div>`;
+ if(NFED)h+=catPanel('nfolders');
+ if(!S.notes.length)return h+empty('blank page');
+ const q=f.q.toLowerCase();
+ const l=S.notes.filter(n=>(f.folder==='all'||n.folder===f.folder)&&(!q||[n.title,n.body,n.folder].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(b.updated||0)-(a.updated||0));
+ let cur=NOPEN&&NT(NOPEN);if(NOPEN&&!cur)NOPEN=null;
+ const shown=cur||(innerWidth>820?l[0]:null);
+ return h+`<div class="nwrap ${cur?'open':''}"><div class="nlist">${l.length?l.map(n=>nrow(n,shown&&shown.id===n.id)).join(''):'<div class="cm" style="padding:20px;text-align:center">nothing matches</div>'}</div>${shown?ned(shown):`<div class="ned">${empty('nothing matches')}</div>`}</div>`;
+};
+const nrow=(n,on)=>`<div class="nrow ${on?'on':''}" data-act="nopen" data-id="${n.id}"><div class="nrh"><b id="nr-t-${n.id}">${esc(n.title||'untitled')}</b>${n.pin?'<span>★</span>':''}</div><p id="nr-s-${n.id}">${esc(snip(n))}</p><div class="nm">${when(n.updated)}${n.folder?` · ${esc(n.folder)}`:''}</div></div>`;
+const ned=n=>`<div class="ned"><div class="ntop"><button class="pill nback" data-act="nback">← notes</button><span class="nm" id="nupd">${n.updated?`edited ${when(n.updated)}`:''}</span><span class="sp"></span><button class="stb ${n.pin?'on':''}" data-act="npin" data-id="${n.id}">★</button><button class="btn danger sm" data-act="ndel" data-id="${n.id}">delete</button></div>
+ <input class="nt" id="nt-${n.id}" data-nf="title" data-id="${n.id}" value="${esc(n.title||'')}" placeholder="title">
+ <div class="seg" style="margin:0 0 16px">${S.nfolders.map(c=>`<button class="pill ${n.folder===c?'on':''}" data-act="nfold" data-id="${n.id}" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+ <textarea class="nb" id="nb-${n.id}" data-nf="body" data-id="${n.id}" placeholder="start writing">${esc(n.body||'')}</textarea></div>`;
+
 /* ---------- editor ---------- */
 const THF=[{k:'t',t:'area',l:'thought'},{k:'topic',t:'catsel',l:'topic',ck:'topics'},{k:'pin',t:'bool',l:'pinned'},{k:'send',t:'send',l:'send to'}];
 const TODOF=[{k:'t',t:'text',l:'task'},{k:'cat',t:'catsel',l:'category',ck:'tcats'},{k:'due',t:'date',l:'due',h:1},{k:'star',t:'bool',l:'priority',h:1},{k:'notes',t:'area',l:'notes'}];
@@ -537,8 +588,8 @@ function setBannerPhoto(p,u){const b=S.banners[p]||{};if(b.photo&&b.photo!==u)de
 function thToTodo(t){S.todos.push({id:uid(),created:Date.now(),t:t.t.split('\n')[0].slice(0,200),notes:t.t.includes('\n')?t.t:'',cat:S.tcats.includes(t.topic)?t.topic:S.tcats[0],due:'',star:false,done:false,from:'brainstorm'});t.sent='to do';toast('added to to do')}
 function thToGoal(t,cid){const c=GC(GY,cid);if(!c)return;c.goals.push({id:uid(),created:Date.now(),t:t.t.split('\n')[0].slice(0,200),notes:t.t.includes('\n')?t.t:'',status:'todo',by:'',steps:[]});t.sent=c.name;toast(`added to ${GY} · ${c.name}`)}
 const ACT={
- home(){VIEW='home';MENU=false;BED=null;render()},
- go(el){VIEW=el.dataset.p;MENU=false;BED=null;TOPED=false;TCATED=false;scrollTo(0,0);render()},
+ home(){if(VIEW==='notes')cleanEmpty();VIEW='home';MENU=false;BED=null;render()},
+ go(el){if(VIEW==='notes')cleanEmpty();VIEW=el.dataset.p;MENU=false;BED=null;TOPED=false;TCATED=false;NFED=false;NOPEN=null;scrollTo(0,0);render()},
  theme(){THEME=THEME==='dark'?'light':'dark';LS.set(THK,THEME);MENU=false;render()},
  menu(){MENU=!MENU;render()},
  backup(){const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`brainhub-backup-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);MENU=false;render()},
@@ -572,7 +623,16 @@ const ACT={
  tck(el){const t=S.todos.find(x=>x.id===el.dataset.id);if(!t)return;t.done=!t.done;t.doneAt=t.done?Date.now():0;touch()},
  /* categories (topics / to do) */
  catmv(el){const L=S[el.dataset.ck],i=+el.dataset.i,j=i+ +el.dataset.v;if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];touch()},
- async catx(el){const key=el.dataset.ck,K=CATK[key],L=S[key],i=+el.dataset.i,c=L[i],n=K.items().filter(p=>p[K.fk]===c).length;if(L.length<=1)return;if(n&&!await ask(`delete "${c}"? its ${pl(n,K.w)} stay, untagged`))return;L.splice(i,1);K.items().forEach(p=>{if(p[K.fk]===c)p[K.fk]=key==='tcats'?(L.includes('other')?'other':L[0]):''});touch()},
+ async catx(el){const key=el.dataset.ck,K=CATK[key],L=S[key],i=+el.dataset.i,c=L[i],n=K.items().filter(p=>p[K.fk]===c).length;if(L.length<=1)return;if(n&&!await ask(`delete "${c}"? its ${pl(n,K.w)} stay, untagged`))return;L.splice(i,1);K.items().forEach(p=>{if(p[K.fk]===c)p[K.fk]=key==='tcats'?(L.includes('other')?'other':L[0]):key==='nfolders'?L[0]:''});touch()},
+ /* notes */
+ nnew(){cleanEmpty();const n={id:uid(),created:Date.now(),updated:Date.now(),title:'',body:'',folder:F.notes.folder!=='all'?F.notes.folder:S.nfolders[0],pin:false};S.notes.push(n);NOPEN=n.id;F.notes.q='';touch();const t=$id('nt-'+n.id);if(t)t.focus();scrollTo(0,0)},
+ nopen(el){const id=el.dataset.id;cleanEmpty(id);NOPEN=id;touch(false);render();if(innerWidth<=820)scrollTo(0,0)},
+ nback(){cleanEmpty();NOPEN=null;touch(false);render()},
+ nfolder(el){F.notes.folder=el.dataset.v;NOPEN=null;render()},
+ nfed(){NFED=!NFED;render()},
+ npin(el){const n=NT(el.dataset.id);if(!n)return;n.pin=!n.pin;NOPEN=n.id;touch()},
+ nfold(el){const n=NT(el.dataset.id);if(!n)return;n.folder=el.dataset.v;n.updated=Date.now();NOPEN=n.id;touch()},
+ async ndel(el){const n=NT(el.dataset.id);if(!n)return;if(((n.title||'').trim()||(n.body||'').trim())&&!await ask('delete this note?'))return;S.notes=S.notes.filter(x=>x.id!==n.id);NOPEN=null;touch()},
  /* goals */
  gyear(el){GY=+el.dataset.v;render()},
  gynew(){GY=Math.max(...years())+1;render()},
@@ -613,6 +673,8 @@ document.addEventListener('input',e=>{
  if(t.dataset.ef&&ED){ED.d[t.dataset.ef]=t.value;return}
  if(t.dataset.es&&ED){const s=(ED.d.steps||[]).find(x=>x.id===t.dataset.es);if(s)s.t=t.value;return}
  if(t.dataset.in==='bq'){F.brain.q=t.value;render();return}
+ if(t.dataset.in==='nq'){F.notes.q=t.value;NOPEN=null;render();return}
+ if(t.dataset.nf){const n=NT(t.dataset.id);if(!n)return;n[t.dataset.nf]=t.value;n.updated=Date.now();NOPEN=n.id;const a=$id('nr-t-'+n.id),b=$id('nr-s-'+n.id),u=$id('nupd');if(a)a.textContent=n.title||'untitled';if(b)b.textContent=snip(n);if(u)u.textContent='edited '+when(n.updated);if(t.tagName==='TEXTAREA')autoH(t);touch(false);return}
  if(t.dataset.adj){const k=t.dataset.p,b=S.banners[k];if(!b)return;b[t.dataset.adj]=+t.value;applyAdj(k);saveAdj();return}
  if(t.id==='cap'){t.style.height='auto';t.style.height=t.scrollHeight+'px';return}
  if(t.dataset.cat!=null){const key=t.dataset.ck,K=CATK[key],L=S[key],i=+t.dataset.cat,old=L[i],v=t.value.trim().toLowerCase();if(!v||L.some((c,j)=>c===v&&j!==i))return;K.items().forEach(p=>{if(p[K.fk]===old)p[K.fk]=v});if(K.f()[K.fp]===old)K.f()[K.fp]=v;if(key==='tcats'&&TCAT===old)TCAT=v;if(key==='topics'&&TOPIC===old)TOPIC=v;L[i]=v;touch(false)}
@@ -629,6 +691,7 @@ document.addEventListener('keydown',e=>{
  const t=e.target;if(e.key==='Escape'&&$('#modal').classList.contains('on'))return closeEd(false);
  if(e.key!=='Enter'||e.isComposing)return;
  if(t.dataset.key==='auth'){e.preventDefault();return doAuth()}
+ if(t.dataset.nf==='title'){e.preventDefault();const b=$id('nb-'+t.dataset.id);if(b)b.focus();return}
  const k=t.dataset.key;if(!k)return;
  if(k==='cap'&&e.shiftKey)return;
  const v=t.value.trim();if(!v){if(k==='cap')e.preventDefault();return}e.preventDefault();
